@@ -1,0 +1,45 @@
+---
+// Mapa chico de Uruguay con la región citrícola del norte destacada (Salto, Paysandú, Río Negro y Rivera).
+// Límites departamentales: geoBoundaries, a partir de datos de OpenStreetMap (ODbL). Se generan una vez y quedan en
+// src/data/mapa-uruguay.json; el dibujo es SVG, sin imágenes ni scripts.
+import mapa from '../data/mapa-uruguay.json';
+import { elegir, type Idioma } from '../i18n/ui';
+
+interface Props { idioma?: Idioma; class?: string }
+const { idioma = 'es', class: clase = '' } = Astro.props;
+const T = elegir(idioma, {
+  es: { titulo: 'Mapa de Uruguay con la región citrícola del norte destacada: Salto, Paysandú, Río Negro y Rivera', region: 'Región norte: cerca del 91 % de la superficie citrícola', rio: 'río Uruguay', ciudad: 'Ciudad de Salto', credito: 'Límites: © colaboradores de OpenStreetMap (ODbL), vía geoBoundaries.' },
+  pt: { titulo: 'Mapa do Uruguai com a região cítrica do norte em destaque: Salto, Paysandú, Río Negro e Rivera', region: 'Região norte: cerca de 91 % da área cítrica', rio: 'rio Uruguai', ciudad: 'Cidade de Salto', credito: 'Limites: © colaboradores do OpenStreetMap (ODbL), via geoBoundaries.' },
+  en: { titulo: 'Map of Uruguay highlighting the northern citrus region: Salto, Paysandú, Río Negro and Rivera', region: 'Northern region: about 91 % of the citrus-growing area', rio: 'Uruguay River', ciudad: 'Salto city', credito: 'Boundaries: © OpenStreetMap contributors (ODbL), via geoBoundaries.' },
+});
+const margen = 26;
+const { ancho, alto, ciudad, deps } = mapa;
+---
+<figure class={`mapa-region grid gap-3 ${clase}`}>
+  <svg viewBox={`${-margen} -6 ${ancho + margen + 6} ${alto + 12}`} class="h-auto w-full" role="img" aria-labelledby="mapa-region-titulo">
+    <title id="mapa-region-titulo">{T.titulo}</title>
+    {deps.map((d) => (
+      <path d={d.d} class={d.norte ? (d.nombre === 'Salto' ? 'dep dep-salto' : 'dep dep-norte') : 'dep'} />
+    ))}
+    {deps.filter((d) => d.norte).map((d) => (
+      <text x={d.cx} y={d.nombre === 'Salto' ? d.cy + 16 : d.cy} class="etiqueta" text-anchor="middle">{d.nombre}</text>
+    ))}
+    <circle cx={ciudad[0]} cy={ciudad[1]} r="4" class="ciudad" />
+    <text x="-8" y="150" class="rio" text-anchor="middle" transform="rotate(-78 -8 150)">{T.rio}</text>
+  </svg>
+  <figcaption class="grid gap-1 text-sm">
+    <span class="flex items-center gap-2 text-ink"><span class="inline-block h-3 w-3 shrink-0 rounded-sm bg-[#e07a2e]" aria-hidden="true"></span>{T.region}</span>
+    <span class="flex items-center gap-2 text-ink"><span class="inline-block h-3 w-3 shrink-0 rounded-full border-2 border-white bg-[#1f3a2b]" aria-hidden="true"></span>{T.ciudad}</span>
+    <span class="text-xs text-muted">{T.credito}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .dep { fill: #e4d5b8; stroke: #fffaf0; stroke-width: 1; stroke-linejoin: round; }
+  .dep-norte { fill: #e9a066; }
+  .dep-salto { fill: #e07a2e; }
+  .etiqueta { font-family: var(--ca-font-body); font-size: 10px; font-weight: 600; fill: #2a1d10; }
+  .etiqueta-ciudad { font-size: 11px; }
+  .ciudad { fill: #1f3a2b; stroke: #fff; stroke-width: 1.5; }
+  .rio { font-family: var(--ca-font-display); font-style: italic; font-size: 11px; fill: #2f6f8f; }
+</style>
