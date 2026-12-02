@@ -37,7 +37,7 @@ const T = elegir(idioma, {
     enPagina: 'En esta página', indice: [['#temporada', 'Temporada'], ['#llegar', 'Cómo llegar'], ['#clima', 'Clima'], ['#combinar', 'Combiná tu estadía']],
     momentosEt: 'El mejor momento según lo que buscás',
     momentos: [['Si querés cosechar', 'Vení entre mayo y noviembre, en plena zafra. La cosecha se hace cuando las condiciones del día lo permiten.'], ['Si te interesa la historia', 'Cualquier época del año: la historia de la citricultura salteña está en todas las visitas.'], ['Si querés oler el azahar', 'Durante la floración del naranjo.']],
-    llegar: 'Cómo llegar', llegarTexto: 'La visita es en la Chacra La Victoria, en Colonia Osimani, en el departamento de Salto. Al reservar te enviamos las indicaciones exactas de llegada.',
+    llegar: 'Cómo llegar', llegarTexto: 'La visita es en la Chacra La Victoria, en Colonia Osimani, en el departamento de Salto.',
     desdeSalto: 'Desde la ciudad de Salto:', desdeTermas: 'Desde las termas:', desdeConcordia: 'Desde Concordia (Argentina):', concordia: 'se cruza por la represa de Salto Grande, que une las dos ciudades.', traslado: 'Traslado:',
     clima: 'Clima',
     combinar: 'Combiná tu estadía', combinarTexto: 'Camino de Azahar no compite con las termas: las complementa. Tres ideas para armar tu día.',
@@ -51,7 +51,7 @@ const T = elegir(idioma, {
     enPagina: 'Nesta página', indice: [['#temporada', 'Temporada'], ['#llegar', 'Como chegar'], ['#clima', 'Clima'], ['#combinar', 'Combine sua estadia']],
     momentosEt: 'O melhor momento conforme o que você procura',
     momentos: [['Se você quer colher', 'Venha entre maio e novembro, em plena safra. A colheita acontece quando as condições do dia permitem.'], ['Se você se interessa por história', 'Em qualquer época do ano: a história da citricultura de Salto está em todas as visitas.'], ['Se você quer sentir o perfume da flor de laranjeira', 'Durante a floração da laranjeira.']],
-    llegar: 'Como chegar', llegarTexto: 'A visita é na Chacra La Victoria, em Colonia Osimani, no departamento de Salto (Uruguai). Na reserva, enviamos as indicações exatas para chegar.',
+    llegar: 'Como chegar', llegarTexto: 'A visita é na Chacra La Victoria, em Colonia Osimani, no departamento de Salto (Uruguai).',
     desdeSalto: 'Da cidade de Salto:', desdeTermas: 'Das termas:', desdeConcordia: 'De Concordia (Argentina):', concordia: 'atravesse pela represa de Salto Grande, que une as duas cidades.', traslado: 'Traslado:',
     clima: 'Clima',
     combinar: 'Combine sua estadia', combinarTexto: 'O Camino de Azahar não compete com as termas: as complementa. Três ideias para montar o seu dia.',
@@ -65,7 +65,7 @@ const T = elegir(idioma, {
     enPagina: 'On this page', indice: [['#temporada', 'Season'], ['#llegar', 'Getting there'], ['#clima', 'Weather'], ['#combinar', 'Plan your stay']],
     momentosEt: 'The best time, depending on what you are looking for',
     momentos: [['If you want to pick fruit', 'Come between May and November, at the height of the harvest. Picking happens when conditions on the day allow.'], ['If you are into history', 'Any time of year: the history of citrus farming in Salto is part of every visit.'], ['If you want to smell the orange blossom', 'During the orange trees\' flowering season.']],
-    llegar: 'Getting there', llegarTexto: 'The visit takes place at Chacra La Victoria, in Colonia Osimani, in the Salto department of Uruguay. When you book, we send you exact directions.',
+    llegar: 'Getting there', llegarTexto: 'The visit takes place at Chacra La Victoria, in Colonia Osimani, in the Salto department of Uruguay.',
     desdeSalto: 'From Salto city:', desdeTermas: 'From the hot springs:', desdeConcordia: 'From Concordia (Argentina):', concordia: 'cross over the Salto Grande dam, which links the two cities.', traslado: 'Transfer:',
     clima: 'Weather',
     combinar: 'Plan your stay', combinarTexto: 'Camino de Azahar does not compete with the hot springs: it complements them. Three ideas for your day.',
@@ -110,46 +110,44 @@ const T = elegir(idioma, {
     ))}
   </section>
 
-  <section id="llegar" class="contenedor grid gap-10 pb-[clamp(4rem,10vh,7rem)]" aria-labelledby="llegar-titulo">
-    <div class="grid gap-6 lg:grid-cols-2">
-      <h2 id="llegar-titulo" class="max-w-[12ch] text-[clamp(1.6rem,3.4vw,2.9rem)] leading-[0.98]">{T.llegar}</h2>
-      <div class="grid gap-4 text-lg text-muted">
+  <section id="llegar" class="contenedor grid gap-8 pb-[clamp(3rem,8vh,5rem)]" aria-labelledby="llegar-titulo">
+    <!-- Arriba: cómo llegar (izquierda) y el tiempo en Salto (derecha). Abajo: el mapa con los lugares. -->
+    <div class="grid gap-6 lg:grid-cols-2 lg:items-start">
+      <div class="grid gap-4">
+        <h2 id="llegar-titulo" class="text-[clamp(1.5rem,2.6vw,2.3rem)] leading-[1.02]">{T.llegar}</h2>
+        <div class="grid gap-3 text-[0.95rem] leading-relaxed text-muted">
         <p>{T.llegarTexto}</p>
-        <ul class="grid gap-3">
+        <ul class="grid gap-2">
           <li><strong class="text-ink">{T.desdeSalto}</strong> {D.desdeSalto}</li>
           <li><strong class="text-ink">{T.desdeTermas}</strong> {D.desdeTermas}</li>
           <li><strong class="text-ink">{T.desdeConcordia}</strong> {T.concordia}</li>
           <li><strong class="text-ink">{T.traslado}</strong> {D.traslado}</li>
         </ul>
+        </div>
+      </div>
+      <div id="clima" class="scroll-mt-24" aria-label={T.clima}>
+        <ClimaSalto idioma={idioma} />
       </div>
     </div>
     <MapaDestino idioma={idioma} />
   </section>
 
-  <section id="clima" class="bg-surface-2 py-[clamp(4rem,10vh,7rem)]" aria-label={T.clima}>
-    <div class="contenedor">
-      <ClimaSalto idioma={idioma} />
-    </div>
-  </section>
-
-  <section id="combinar" class="contenedor grid gap-10 py-[clamp(4rem,12vh,8rem)]" aria-labelledby="combinar-titulo">
+  <section id="combinar" class="contenedor grid gap-6 border-t border-line py-[clamp(3rem,8vh,5rem)]" aria-labelledby="combinar-titulo">
     <div class="grid gap-3">
-      <h2 id="combinar-titulo" class="max-w-[16ch] text-[clamp(1.6rem,3.4vw,2.9rem)] leading-[0.98]">{T.combinar}</h2>
-      <p class="max-w-[56ch] text-lg text-muted">{T.combinarTexto}</p>
+      <h2 id="combinar-titulo" class="text-[clamp(1.5rem,2.6vw,2.3rem)] leading-[1.02]">{T.combinar}</h2>
+      <p class="max-w-[64ch] text-[0.95rem] leading-relaxed text-muted">{T.combinarTexto}</p>
     </div>
-    <ul class="grid gap-8 md:grid-cols-3">
+    <ul class="grid gap-6 md:grid-cols-3">
       {T.combinaciones.map(([titulo, texto], i) => (
-        <li class="revelar grid content-start gap-4" style={`transition-delay:${i * 100}ms`}>
+        <li class="revelar grid content-start gap-3" style={`transition-delay:${i * 100}ms`}>
           {fotosCombinar[i] ? (
-            <Imagen proporcion="4/5" toma={tomas[i]} {...foto(fotosCombinar[i]!, idioma)} />
+            <Imagen proporcion="3/2" toma={tomas[i]} {...foto(fotosCombinar[i]!, idioma)} />
           ) : (
-            <figure class="grid gap-2">
-              <Imagen proporcion="4/5" toma={tomas[i]} src={termas.src} alt={termas.alt} />
-              <figcaption class="text-xs text-muted">{termas.credito}</figcaption>
-            </figure>
+            <Imagen proporcion="3/2" toma={tomas[i]} src={termas.src} alt={termas.alt} />
           )}
-          <h3 class="text-2xl">{titulo}</h3>
-          <p class="text-muted">{texto}</p>
+          <h3 class="text-lg leading-tight">{titulo}</h3>
+          <p class="text-[0.95rem] leading-relaxed text-muted">{texto}</p>
+          {!fotosCombinar[i] && <p class="text-xs text-muted">{termas.credito}</p>}
         </li>
       ))}
     </ul>

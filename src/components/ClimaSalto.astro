@@ -10,9 +10,9 @@ const T = elegir(idioma, {
   en: { titulo: 'Weather in Salto, next 5 days', fuente: 'Source: Open-Meteo', error: "We couldn't load the forecast right now. We'll include it in the reminder before your visit.", lluvia: 'If it rains on the day of your visit, we reschedule free of charge or hold the interpretive part indoors.', prob: 'Rain', estados: ['Clear', 'Partly cloudy', 'Fog', 'Thunderstorm', 'Rain', 'Cloudy'] },
 });
 ---
-<section class="clima-salto tarjeta grid gap-5 p-6" aria-labelledby="clima-titulo" aria-live="polite" data-locale={idiomas[idioma].locale} data-estados={JSON.stringify(T.estados)} data-prob={T.prob}>
+<section class="clima-salto tarjeta grid gap-4 p-5 sm:p-6" aria-labelledby="clima-titulo" aria-live="polite" data-locale={idiomas[idioma].locale} data-estados={JSON.stringify(T.estados)} data-prob={T.prob}>
   <div class="flex flex-wrap items-baseline justify-between gap-2">
-    <h3 id="clima-titulo" class="font-body text-lg font-semibold text-ink">{T.titulo}</h3>
+    <h3 id="clima-titulo" class="font-body text-base font-semibold text-ink">{T.titulo}</h3>
     <p class="text-xs text-muted">{T.fuente}</p>
   </div>
   <ul class="clima-lista grid grid-cols-5 gap-2">

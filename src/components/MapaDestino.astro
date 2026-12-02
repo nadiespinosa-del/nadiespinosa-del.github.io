@@ -14,23 +14,25 @@ const T = elegir(idioma, {
 const lugares = destinos.lugares.map((l) => ({ id: l.id, tipo: l.tipo, lat: l.lat, lng: l.lng, nombre: l.nombre[idioma], texto: l.texto[idioma] }));
 const datosMapa = { lugares, chacra: destinos.chacra, encuentro: T.encuentro, llegar: T.llegar };
 ---
-<div class="mapa-destino grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
-  <div class="relative overflow-hidden rounded-[var(--ca-radius-lg)] border border-line bg-surface-2">
-    <div class="mapa-lienzo h-[440px] w-full sm:h-[520px]" data-destinos={JSON.stringify(datosMapa)} role="region" aria-label={T.region}></div>
+<div class="mapa-destino grid gap-5 lg:grid-cols-[1.35fr_0.65fr] lg:items-stretch">
+  <div class="relative min-h-[340px] overflow-hidden rounded-[var(--ca-radius-lg)] border border-line bg-surface-2">
+    <div class="mapa-lienzo absolute inset-0 h-full w-full" data-destinos={JSON.stringify(datosMapa)} role="region" aria-label={T.region}></div>
     <p class="mapa-error absolute inset-0 hidden items-center justify-center p-8 text-center text-muted">{T.error}</p>
   </div>
-  <div class="grid content-start gap-4">
-    <h3 class="font-body text-lg font-semibold text-ink">{T.lugares}</h3>
-    <ul class="grid gap-3">
-      <li class="rounded-[var(--ca-radius)] border-2 border-dashed border-line-strong p-4">
-        <p class="font-semibold">Chacra La Victoria, Colonia Osimani</p>
-        <p class="text-sm text-muted">{destinos.chacra ? T.encuentro : T.privada}</p>
+  <div class="grid content-start gap-3">
+    <h3 class="font-body text-base font-semibold text-ink">{T.lugares}</h3>
+    <ul class="grid gap-px overflow-hidden rounded-[var(--ca-radius)] border border-line bg-line">
+      <li class="grid gap-0.5 bg-surface-2 px-4 py-2.5">
+        <p class="text-sm font-semibold text-ink">Chacra La Victoria, Colonia Osimani</p>
+        <p class="text-xs text-muted">{destinos.chacra ? T.encuentro : T.privada}</p>
       </li>
       {lugares.map((l) => (
-        <li class="rounded-[var(--ca-radius)] border border-line bg-surface p-4">
-          <p class="font-semibold">{l.nombre}</p>
-          <p class="text-sm text-muted">{l.texto}</p>
-          <a class="text-sm font-semibold" href={`https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`} target="_blank" rel="noopener">{T.llegar}</a>
+        <li class="grid gap-0.5 bg-surface px-4 py-2.5">
+          <p class="flex items-baseline justify-between gap-3 text-sm font-semibold text-ink">
+            {l.nombre}
+            <a class="shrink-0 text-xs font-semibold" href={`https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`} target="_blank" rel="noopener">{T.llegar}</a>
+          </p>
+          <p class="text-xs text-muted">{l.texto}</p>
         </li>
       ))}
     </ul>
