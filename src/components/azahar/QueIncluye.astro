@@ -9,8 +9,6 @@ const iconos: Record<string, string> = {
   degustacion: '<path d="M5 11h14a7 7 0 0 1-14 0z"/><path d="M8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/>',
   encuentro: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M10.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/>',
   cierre: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7"/>',
-  vela: '<rect x="8" y="10" width="8" height="11" rx="1.5"/><path d="M12 10V8"/><path d="M12 2.5c1.6 1.6 2 2.8 2 3.6a2 2 0 0 1-4 0c0-.8.4-2 2-3.6z"/>',
-  pintura: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.5-1-2.6 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/>',
 };
 import { elegir, type Idioma } from '../../i18n/ui';
 import MarqueeSabores from '../inmersivo/MarqueeSabores.astro';
@@ -25,11 +23,6 @@ const T = elegir(idioma, {
       ['Degustación', 'Mermeladas, budines y otras preparaciones locales.'], ['Encuentro', 'Conversás con quienes producen en la zona.'],
       ['Cierre', 'Ponemos en valor la identidad citrícola de Salto.'],
     ],
-    talleres: 'Talleres de elaboración', talleresTexto: 'Además del jugo, la naranja da para mucho más. Estos talleres se suman a la visita: consultanos al reservar.',
-    listaTalleres: [
-      ['Velas de naranja', 'Hacés tu propia vela aromatizada con extractos y cáscaras de naranja, y te la llevás.'],
-      ['Pintar con la naranja', 'Con cáscaras de naranja y hojas maceradas en alcohol obtenés tintes naturales, y con ellos creás tu propia obra.'],
-    ],
   },
   pt: {
     titulo: 'Conheça, descubra, produza, prove', bajada: 'Não é só visitar uma chácara: é uma experiência da qual você participa do começo ao fim.',
@@ -39,11 +32,6 @@ const T = elegir(idioma, {
       ['Degustação', 'Geleias, bolos e outras preparações locais.'], ['Encontro', 'Você conversa com quem produz na região.'],
       ['Encerramento', 'Valorizamos a identidade cítrica de Salto.'],
     ],
-    talleres: 'Oficinas de elaboração', talleresTexto: 'Além do suco, a laranja rende muito mais. Estas oficinas podem ser somadas à visita: pergunte-nos na reserva.',
-    listaTalleres: [
-      ['Velas de laranja', 'Você faz sua própria vela aromatizada com extratos e cascas de laranja, e leva para casa.'],
-      ['Pintar com a laranja', 'Com cascas de laranja e folhas maceradas em álcool você obtém tintas naturais e, com elas, cria sua própria obra.'],
-    ],
   },
   en: {
     titulo: 'Discover, explore, make, taste', bajada: "It's not just visiting a farm: it's an experience you take part in from start to finish.",
@@ -52,11 +40,6 @@ const T = elegir(idioma, {
       ['From tree to fruit', 'You learn how oranges are grown.'], ['Your own juice', 'You squeeze and make it with your own hands.'],
       ['Tasting', 'Marmalades, cakes and other local treats.'], ['Meeting the locals', 'You talk with people who make things in the area.'],
       ['Wrap-up', "Celebrating Salto's citrus identity."],
-    ],
-    talleres: 'Hands-on workshops', talleresTexto: 'Beyond juice, oranges have plenty more to give. These workshops can be added to your visit: ask us when you book.',
-    listaTalleres: [
-      ['Orange candles', 'Make your own candle scented with orange extracts and peel, and take it home.'],
-      ['Painting with oranges', 'Steep orange peel and leaves in alcohol to make natural dyes, then use them to create your own artwork.'],
     ],
   },
 });
@@ -83,24 +66,6 @@ const momentos = T.momentos.map(([titulo, texto], i) => ({ icono: claves[i], tit
       </li>
     ))}
   </ol>
-  <!-- Talleres que se suman a la elaboración: velas de naranja y pintura con tintes naturales -->
-  <div class="talleres grid gap-5 rounded-[var(--ca-radius-lg)] border border-line bg-surface-2 p-6 sm:p-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-    <div class="grid gap-2">
-      <h3 class="text-[clamp(1.35rem,2.2vw,1.9rem)]">{T.talleres}</h3>
-      <p class="max-w-[46ch] text-muted">{T.talleresTexto}</p>
-    </div>
-    <ul class="grid gap-4 sm:grid-cols-2">
-      {T.listaTalleres.map(([titulo, texto], i) => (
-        <li class="grid content-start gap-3 rounded-[var(--ca-radius)] border border-line bg-surface p-5">
-          <span class="flex h-12 w-12 items-center justify-center rounded-full bg-surface-2 text-primary">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={iconos[i === 0 ? 'vela' : 'pintura']} />
-          </span>
-          <h4 class="font-display text-xl leading-tight text-heading">{titulo}</h4>
-          <p class="text-sm text-muted">{texto}</p>
-        </li>
-      ))}
-    </ul>
-  </div>
  </div>
   <!-- Lo que se prueba en la chacra: una cinta de sabores que cierra la sección -->
   <MarqueeSabores idioma={idioma} compacto />

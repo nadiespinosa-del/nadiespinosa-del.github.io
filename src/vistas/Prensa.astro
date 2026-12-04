@@ -2,7 +2,6 @@
 // Prensa y aliados (B2B, tres idiomas): datos verificados, material y contacto.
 import Base from '../layouts/Base.astro';
 import CabeceraPagina from '../components/CabeceraPagina.astro';
-import Pendiente from '../components/Pendiente.astro';
 import BotonWhatsApp from '../components/BotonWhatsApp.astro';
 import EnlaceEmail from '../components/EnlaceEmail.astro';
 import TablaTarifas from '../components/TablaTarifas.astro';
@@ -25,7 +24,7 @@ const T = elegir(idioma, {
       ['Primer almácigo de cítricos de Salto, en La Amarilla', 'Museo del Hombre y la Tecnología de Salto'],
       ['Bóvedas de Dieste en el edificio de Citrícola Salteña', 'FADU, Universidad de la República'],
     ],
-    kit: 'Kit de prensa', dossier: 'Dossier de la propuesta', imagenes: 'Banco de imágenes con créditos y licencia', logo: 'Logo en alta', ficha: 'Ficha técnica para agencias',
+    kit: 'Kit de prensa', kitTexto: 'Pedinos el dossier de la propuesta, fotos en alta resolución con sus créditos, el logo y la ficha técnica para agencias, y te los enviamos por email.',
     contacto: 'Contacto', comercializacion: 'Comercialización y reservas', waBoton: 'Escribir por WhatsApp', waMensaje: 'Hola, escribo por prensa o alianzas sobre VÍA.',
     emailBoton: 'Escribir por email', asunto: 'Prensa y alianzas · VÍA', tarifas: 'Tarifas de referencia',
   },
@@ -41,7 +40,7 @@ const T = elegir(idioma, {
       ['Primeiro viveiro de citros de Salto, em La Amarilla', 'Museo del Hombre y la Tecnología de Salto'],
       ['Abóbadas de Dieste no edifício da Citrícola Salteña', 'FADU, Universidad de la República'],
     ],
-    kit: 'Kit de imprensa', dossier: 'Dossiê da proposta', imagenes: 'Banco de imagens com créditos e licença', logo: 'Logo em alta resolução', ficha: 'Ficha técnica para agências',
+    kit: 'Kit de imprensa', kitTexto: 'Peça o dossiê da proposta, fotos em alta resolução com os créditos, o logo e a ficha técnica para agências, e enviamos por e-mail.',
     contacto: 'Contato', comercializacion: 'Comercialização e reservas', waBoton: 'Escrever pelo WhatsApp', waMensaje: 'Olá, escrevo sobre imprensa ou parcerias com a VÍA.',
     emailBoton: 'Escrever por e-mail', asunto: 'Imprensa e parcerias · VÍA', tarifas: 'Tarifas de referência',
   },
@@ -57,7 +56,7 @@ const T = elegir(idioma, {
       ["Salto's first citrus nursery, at La Amarilla", 'Museo del Hombre y la Tecnología de Salto'],
       ['Dieste vaults in the Citrícola Salteña building', 'FADU, Universidad de la República'],
     ],
-    kit: 'Press kit', dossier: 'Experience dossier', imagenes: 'Image library with credits and licence', logo: 'High-resolution logo', ficha: 'Fact sheet for agencies',
+    kit: 'Press kit', kitTexto: 'Ask us for the experience dossier, high-resolution photos with credits, the logo and the fact sheet for agencies, and we will email them to you.',
     contacto: 'Contact', comercializacion: 'Sales and bookings', waBoton: 'Message us on WhatsApp', waMensaje: 'Hi, I am writing about press or partnerships with VÍA.',
     emailBoton: 'Send an email', asunto: 'Press and partnerships · VÍA', tarifas: 'Reference prices',
   },
@@ -83,12 +82,7 @@ const cifras = T.cifras.map(([texto, fuente], i) => ({ valor: valores[i] ?? T.he
     <section class="grid gap-10 lg:grid-cols-2" aria-labelledby="kit-titulo">
       <div class="grid content-start gap-5">
         <h2 id="kit-titulo" class="text-[clamp(1.7rem,3.2vw,2.7rem)]">{T.kit}</h2>
-        <ul class="grid gap-4 text-lg">
-          <li class="border-b border-line pb-4">{T.dossier}: <Pendiente tipo="ARCHIVO" texto="dossier en PDF" /></li>
-          <li class="border-b border-line pb-4">{T.imagenes}: <Pendiente tipo="ARCHIVO" texto="fotografías en alta resolución" /></li>
-          <li class="border-b border-line pb-4">{T.logo}: <Pendiente tipo="ARCHIVO" texto="logo vectorial y variantes" /></li>
-          <li>{T.ficha}: <Pendiente texto="comisiones y condiciones de comercialización" /></li>
-        </ul>
+        <p class="text-lg text-muted">{T.kitTexto}</p>
       </div>
       <div class="grid content-start gap-5">
         <h2 class="text-[clamp(1.7rem,3.2vw,2.7rem)]">{T.contacto}</h2>

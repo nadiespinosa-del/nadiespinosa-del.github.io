@@ -13,7 +13,10 @@ import { textosValidacion } from '../i18n/formularios';
 interface Salida { fecha: string; hora?: string; modalidad: string; lugaresLibres: number; estado?: string }
 interface Props { idioma?: Idioma; salidas?: Salida[]; id?: string }
 const { idioma = 'es', salidas = [], id = 'reserva' } = Astro.props;
+// Las salidas empiezan en mayo de 2027: no se puede pedir una fecha anterior
+const inicioSalidas = '2027-05-01';
 const hoy = new Date().toISOString().slice(0, 10);
+const minimoFecha = hoy > inicioSalidas ? hoy : inicioSalidas;
 const abiertas = salidas.filter((s) => s.lugaresLibres > 0 && s.estado !== 'a-confirmar');
 const precios = Object.fromEntries(site.tarifas.items.map((t) => [t.id, t.precio]));
 const numero = site.contacto.whatsapp?.numero ?? '';
@@ -21,7 +24,7 @@ const T = elegir(idioma, {
   es: {
     ante: 'Reservá tu lugar', titulo: 'Consultá o reservá una salida', bajada: 'Te respondemos por WhatsApp para confirmar la fecha, el cupo y el pago. Los campos con * son obligatorios.',
     salida: 'Salida', elegiSalida: 'Elegí una fecha', errSalida: 'Elegí una salida.', lugares: 'lugares',
-    fecha: 'Fecha que te interesa', errFecha: 'Elegí una fecha.', ayudaFecha: 'Te confirmamos si hay salida ese día o te ofrecemos la más cercana.', etFecha: 'Fecha de interés',
+    fecha: 'Fecha que te interesa', errFecha: 'Elegí una fecha.', ayudaFecha: 'Las salidas empiezan en mayo de 2027. Te confirmamos si hay salida ese día o te ofrecemos la más cercana.', etFecha: 'Fecha de interés',
     modalidad: 'Modalidad', personas: '¿Cuántas personas vienen?', general: 'Adultos y mayores de 5', estudiante: 'Estudiantes de educación media', menor: 'Menores de 5 años', etEstudiante: 'Estudiantes',
     total: 'Total estimado', grupo: 'Estudiantes y grupos de 15 o más: descuento especial, te pasamos el precio al confirmar', aConfirmar: 'A confirmar', nombre: 'Tu nombre', errNombre: 'Escribí tu nombre para saber a quién responder.', etNombre: 'Nombre',
     idioma: 'Idioma de la visita', ayudaIdioma: 'La guía es en español; consultanos por otros idiomas.', etIdioma: 'Idioma',
@@ -37,7 +40,7 @@ const T = elegir(idioma, {
   pt: {
     ante: 'Reserve sua vaga', titulo: 'Pergunte ou reserve uma saída', bajada: 'Respondemos pelo WhatsApp para confirmar a data, as vagas e o pagamento. Os campos com * são obrigatórios.',
     salida: 'Saída', elegiSalida: 'Escolha uma data', errSalida: 'Escolha uma saída.', lugares: 'vagas',
-    fecha: 'Data de interesse', errFecha: 'Escolha uma data.', ayudaFecha: 'Confirmamos se há saída nesse dia ou oferecemos a mais próxima.', etFecha: 'Data de interesse',
+    fecha: 'Data de interesse', errFecha: 'Escolha uma data.', ayudaFecha: 'As saídas começam em maio de 2027. Confirmamos se há saída nesse dia ou oferecemos a mais próxima.', etFecha: 'Data de interesse',
     modalidad: 'Modalidade', personas: 'Quantas pessoas vêm?', general: 'Adultos e maiores de 5 anos', estudiante: 'Estudantes do ensino médio', menor: 'Crianças menores de 5 anos', etEstudiante: 'Estudantes',
     total: 'Total estimado', grupo: 'Estudantes e grupos de 15 ou mais: desconto especial, enviamos o preço ao confirmar', aConfirmar: 'A confirmar', nombre: 'Seu nome', errNombre: 'Escreva seu nome para sabermos a quem responder.', etNombre: 'Nome',
     idioma: 'Idioma da visita', ayudaIdioma: 'A visita é guiada em espanhol; consulte-nos sobre outros idiomas.', etIdioma: 'Idioma',
@@ -53,7 +56,7 @@ const T = elegir(idioma, {
   en: {
     ante: 'Book your spot', titulo: 'Ask about or book a departure', bajada: "We'll reply on WhatsApp to confirm the date, availability and payment. Fields marked * are required.",
     salida: 'Departure', elegiSalida: 'Choose a date', errSalida: 'Choose a departure.', lugares: 'spots',
-    fecha: 'Preferred date', errFecha: 'Choose a date.', ayudaFecha: "We'll confirm whether there's a departure that day or offer the nearest one.", etFecha: 'Preferred date',
+    fecha: 'Preferred date', errFecha: 'Choose a date.', ayudaFecha: "Departures start in May 2027. We'll confirm whether there's a departure that day or offer the nearest one.", etFecha: 'Preferred date',
     modalidad: 'Type of visit', personas: 'How many people are coming?', general: 'Adults and children over 5', estudiante: 'Secondary school students', menor: 'Children under 5', etEstudiante: 'Students',
     total: 'Estimated total', grupo: 'Students and groups of 15 or more: special discount, we will send the price when we confirm', aConfirmar: 'To be confirmed', nombre: 'Your name', errNombre: "Enter your name so we know who we're replying to.", etNombre: 'Name',
     idioma: 'Language of the visit', ayudaIdioma: 'Visits are guided in Spanish; ask us about other languages.', etIdioma: 'Language',
@@ -111,7 +114,7 @@ const leyenda = textos(idioma).leyenda;
     ) : (
       <div class="campo">
         <label for={`${id}-fecha`}>{T.fecha} *</label>
-        <input id={`${id}-fecha`} type="date" class="control" min={hoy} required data-etiqueta={T.etFecha} data-error={T.errFecha} aria-describedby={`${id}-fecha-ayuda ${id}-fecha-error`} />
+        <input id={`${id}-fecha`} type="date" class="control" min={minimoFecha} required data-etiqueta={T.etFecha} data-error={T.errFecha} aria-describedby={`${id}-fecha-ayuda ${id}-fecha-error`} />
         <p id={`${id}-fecha-ayuda`} class="ayuda">{T.ayudaFecha}</p>
         <p id={`${id}-fecha-error`} class="error-campo" aria-live="polite"></p>
       </div>

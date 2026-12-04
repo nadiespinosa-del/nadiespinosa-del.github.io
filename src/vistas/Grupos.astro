@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import CabeceraPagina from '../components/CabeceraPagina.astro';
 import LineaEtapas from '../components/LineaEtapas.astro';
+import TalleresOpcionales from '../components/TalleresOpcionales.astro';
 import FormularioGrupos from '../components/FormularioGrupos.astro';
 import PreguntasFrecuentes from '../components/PreguntasFrecuentes.astro';
 import TambienTeInteresa from '../components/TambienTeInteresa.astro';
@@ -139,6 +140,8 @@ const T = elegir(idioma, {
       <p class="max-w-[60ch] text-lg text-muted">{T.visitaTexto}</p>
     </div>
     <LineaEtapas idioma={idioma} />
+    <!-- Talleres que la institución puede sumar a la visita -->
+    <TalleresOpcionales idioma={idioma} />
   </section>
 
   <section class="contenedor grid gap-10 pb-[clamp(4rem,12vh,8rem)] lg:grid-cols-2" aria-labelledby="seguridad-titulo">

@@ -2,7 +2,7 @@
 // Política de privacidad (tres idiomas; texto base, a revisar por un profesional).
 import Base from '../layouts/Base.astro';
 import CabeceraPagina from '../components/CabeceraPagina.astro';
-import Pendiente from '../components/Pendiente.astro';
+import site from '../data/site.json';
 import { elegir, t, type Idioma } from '../i18n/ui';
 
 interface Props { idioma: Idioma }
@@ -56,9 +56,8 @@ const T = elegir(idioma, {
   <CabeceraPagina idioma={idioma} titulo={t(idioma, 'pie.privacidad')} intro={T.intro} migas={[{ texto: t(idioma, 'pie.privacidad') }]} />
   <article class="contenedor py-[clamp(4rem,12vh,8rem)]">
     <div class="prosa">
-      <p><Pendiente tipo="TEXTO PROVISORIO" texto="texto base a revisar por un profesional antes de publicar" /></p>
       <h2>{T.responsable}</h2>
-      <p>{T.responsableTexto[0]}<Pendiente texto="razón social, RUT y domicilio del responsable" />{T.responsableTexto[1]}<strong>{T.responsableTexto[2]}</strong>{T.responsableTexto[3]}</p>
+      <p>{T.responsableTexto[0]}<strong>VÍA</strong> ({site.agencia}){T.responsableTexto[1]}<strong>{T.responsableTexto[2]}</strong>{T.responsableTexto[3]}</p>
       <h2>{T.datos}</h2>
       <ul>
         {T.lista.map(([titulo, texto]) => <li><strong>{titulo}</strong> {texto}</li>)}
