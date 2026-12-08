@@ -97,7 +97,7 @@ const T = elegir(idioma, {
       {educativas.map((e) => (
         <li>
           <a href={r.azaharGrupos} class="tarjeta group grid overflow-hidden text-ink no-underline sm:grid-cols-[0.8fr_1.2fr]" style={`border-top:4px solid ${e.color}`}>
-            <Imagen proporcion="1/1" toma="Grupo recorriendo la chacra" src={foto('recorrido-visitantes', idioma).src} alt={T.escuelasAlt(e.nombre)} class="!rounded-none" />
+            <Imagen proporcion="1/1" toma="Estudiantes en un viaje institucional" src={foto('viaje-institucional', idioma).src} alt={T.escuelasAlt(e.nombre)} class="!rounded-none" />
             <span class="grid content-center gap-3 p-6">
               <span class="chip w-max">{e.destino}</span>
               <span class="font-display text-3xl text-heading group-hover:underline">{e.nombre} {T.paraEscuelas}</span>
